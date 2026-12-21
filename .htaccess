@@ -1,0 +1,24 @@
+# ============================================================================
+# SIAP Kas — konfigurasi Apache untuk XAMPP
+# ============================================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# File sensitif tidak boleh diakses langsung dari browser.
+<FilesMatch "^(database\.sql|composer\.(json|lock)|README\.md|\.env.*|\.git.*)$">
+    Require all denied
+</FilesMatch>
+
+# Folder internal aplikasi tidak boleh diakses langsung.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|storage|vendor)/ - [F,L]
+</IfModule>
